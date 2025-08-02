@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #e0e7ff, #ffffff);
+      color: #333;
+    }
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      background: #4f46e5;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      background: #fff;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+    .nav button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .nav button:hover {
+      background: #4338ca;
+    }
+    .section {
+      padding: 2rem;
+      text-align: center;
+    }
+    .avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      border: 4px solid #4f46e5;
+    }
+    .text {
+      max-width: 600px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+    .title {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #a546e5;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      list-style: none;
+      padding: 0;
+    }
+    .skill-item {
+      background: #e0e7ff;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+    .footer {
+      background: #4f46e5;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: auto;
+    }
+    .footer a {
+      color: #cbd5e1;
+      margin: 0 0.3rem;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + Babel via CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- App Code -->
+  <script type="text/babel">
+    const { useState } = React;
+
+    function App() {
+      const [page, setPage] = useState('home');
+      const skills = ['React', 'JavaScript', 'HTML', 'CSS', 'Git', 'Figma'];
+
+      const renderPage = () => {
+        switch (page) {
+          case 'home':
+            return (
+              <section className="section">
+                <p className="text">
+                  Hello! I'm Saira Soomro, a creative and dedicated frontend developer passionate about building intuitive and responsive user interfaces using modern web technologies.
+                </p>
+              </section>
+            );
+          case 'about':
+            return (
+              <section className="section">
+                <h2 className="title">About Me</h2>
+                <p className="text">
+                  I'm a self taught developer with a strong background in building responsive layouts and interactive experiences. I enjoy solving real world problems with clean and scalable code.
+                </p>
+              </section>
+            );
+          case 'skills':
+            return (
+              <section className="section">
+                <h2 className="title">Skills</h2>
+                <ul className="skills">
+                  {skills.map((skill, index) => (
+                    <li key={index} className="skill-item">{skill}</li>
+                  ))}
+                </ul>
+              </section>
+            );
+          default:
+            return null;
+        }
+      };
+
+      return (
+        <div className="container">
+          <header className="header">
+            <h1>SAIRA SOOMRO</h1>
+            <p>Frontend Developer</p>
+          </header>
+
+          <nav className="nav">
+            <button onClick={() => setPage('home')}>🏠 Home</button>
+            <button onClick={() => setPage('about')}>👩‍💼 About</button>
+            <button onClick={() => setPage('skills')}>🛠️ Skills</button>
+          </nav>
+
+          <main>{renderPage()}</main>
+
+          <footer className="footer">
+            <p>
+              🌐 <a href="https://github.com/your-username" target="_blank">GitHub</a> |
+              <a href="https://linkedin.com/in/your-username" target="_blank"> LinkedIn</a> |
+              <a href="mailto:your-sairasoomro734@gmail.com"> Email</a>
+            </p>
+            <p>© 2025 saira soomro</p>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
+
